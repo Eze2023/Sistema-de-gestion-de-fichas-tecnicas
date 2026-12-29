@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="icon" href="https://static.mercadonegro.pe/wp-content/uploads/2020/11/13182854/120316970_1684032118431170_3089632731222283063_n.png" type="image/x-icon">
+<title>Iniciar sesion</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-tertiary-container": "#4e5e74",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#636262",
+                    "primary-fixed": "#ffe07d",
+                    "tertiary": "#505f76",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-tint": "#725c00",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-background": "#191c1d",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#5f5e5e",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-container": "#c7d7f1",
+                    "inverse-primary": "#ecc200",
+                    "tertiary-fixed": "#d3e4fe",
+                    "secondary-container": "#e2dfde",
+                    "primary-container": "#ffd203",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "surface-container": "#edeeef",
+                    "primary-fixed-dim": "#ecc200",
+                    "on-surface-variant": "#4d4632",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-highest": "#e1e3e4",
+                    "outline-variant": "#d1c6ab",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed-variant": "#564500",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#705b00",
+                    "background": "#f8f9fa",
+                    "primary": "#725c00",
+                    "outline": "#7f765f",
+                    "on-primary-fixed": "#231b00",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "surface": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "code-sm": ["JetBrains Mono"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            },
+            keyframes: {
+            fadeOut: {
+                '0%': { opacity: '1' },
+                '70%': { opacity: '1' },
+                '100%': { opacity: '0', display: 'none'  }
+            }
+            },
+            animation: {
+                fadeOut: 'fadeOut 3s forwards'
+            }
+          },
+        },
+      }
+    </script>
+<style>
+
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Global Layout Shell -->
+<div class="animate-fadeOut relative w-screen h-screen flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop overflow-hidden">
+<!-- Industrial Grid Background -->
+<div class="absolute inset-0 grid-pattern opacity-40 pointer-events-none"></div>
+<!-- Decorative Structural Accents -->
+<div class="absolute top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-outline-variant opacity-20 m-margin-desktop hidden md:block"></div>
+<div class="absolute bottom-0 right-0 w-32 h-32 border-r-2 border-b-2 border-outline-variant opacity-20 m-margin-desktop hidden md:block"></div>
+<!-- Main Content Container -->
+<main class="relative z-10 flex flex-col items-center text-center max-w-container-max space-y-8 md:space-y-12">
+<!-- Branding / Logo -->
+<div class="mb-2 md:mb-4">
+<img alt="TECH_CORE Logo" class="w-68 h-16 md:w-24 md:h-24 object-contain animate-bounce rounded-md" src="https://static.mercadonegro.pe/wp-content/uploads/2020/11/13182854/120316970_1684032118431170_3089632731222283063_n.png"/>
+</div>
+<!-- Welcome Typography Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-center space-x-4 mb-2">
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface uppercase">
+                    Bienvenido  
+</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl mx-auto border-l-2 border-primary-container pl-4 md:pl-0 md:border-l-0">
+                    Sistema de carga de datos
+                </p>
+</div>
+</div>
+</main>
+
+<!-- Mobile Bottom Border Decorative -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-primary-container md:hidden"></div>
+</div>
+
+<!-- fin animacion inicial -->
+<!-- inicio login -->
+
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-0 h-screen">
+<div class="w-full max-w-[400px] bg-surface-container-lowest border border-outline-variant p-8 md:p-10 flex flex-col gap-8 transition-all duration-300">
+<!-- Brand Anchor -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary-container flex items-center justify-center">
+<img src="https://static.mercadonegro.pe/wp-content/uploads/2020/11/13182854/120316970_1684032118431170_3089632731222283063_n.png">
+</div>
+<span class="font-display-lg text-headline-md tracking-tight text-on-surface">Prosegur Tecnica</span>
+</div>
+<p class="font-body-md text-secondary text-sm">Ingrese sus credenciales para tener acceso</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-secondary uppercase tracking-widest" for="email">Nombre</label>
+<div class="relative group">
+<input class="input1 w-full bg-transparent border-b border-outline py-2 font-body-md focus:outline-none focus:border-primary-container transition-colors text-on-surface placeholder:text-outline-variant" id="email" name="email" placeholder="Introduzca su nombre" type="text"/>
+<div class="absolute bottom-0 left-0 h-[2px] w-0 bg-primary-container group-focus-within:w-full transition-all duration-300"></div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-secondary uppercase tracking-widest" for="password">Contraseña</label>
+</div>
+<div class="relative group">
+<input class="input2 w-full bg-transparent border-b border-outline py-2 font-body-md focus:outline-none focus:border-primary-container transition-colors text-on-surface placeholder:text-outline-variant" id="password" name="password" placeholder="********" type="password"/>
+<div class="absolute bottom-0 left-0 h-[2px] w-0 bg-primary-container group-focus-within:w-full transition-all duration-300"></div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-4 pt-4">
+<button class=" enviar w-full py-4 bg-primary-container text-on-primary-container font-headline-md text-body-md flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all" type="submit">
+<span>Entrar</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<div>
+</div>
+<script src="iniciarSesion.js"></script>
+</body></html>

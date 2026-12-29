@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      rel="icon"
+      href="https://static.mercadonegro.pe/wp-content/uploads/2020/11/13182854/120316970_1684032118431170_3089632731222283063_n.png"
+      type="image/x-icon"
+    />
+    <title>Agregar ficha de camion</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hanken+Grotesk:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#38485d",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-fixed": "#e5e2e1",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed": "#1c1b1b",
+              "secondary-fixed-dim": "#c8c6c5",
+              secondary: "#5f5e5e",
+              background: "#f8f9fa",
+              "tertiary-container": "#c7d7f1",
+              "tertiary-fixed": "#d3e4fe",
+              surface: "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#ecc200",
+              "on-primary-container": "#705b00",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#ecc200",
+              "on-tertiary": "#ffffff",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-container": "#636262",
+              "surface-dim": "#d9dadb",
+              "surface-container-low": "#f3f4f5",
+              "outline-variant": "#d1c6ab",
+              "on-tertiary-fixed": "#0b1c30",
+              "inverse-on-surface": "#f0f1f2",
+              "on-surface-variant": "#4d4632",
+              "on-error-container": "#93000a",
+              "on-primary-fixed": "#231b00",
+              outline: "#7f765f",
+              "secondary-container": "#e2dfde",
+              "on-primary-fixed-variant": "#564500",
+              "on-background": "#191c1d",
+              "tertiary-fixed-dim": "#b7c8e1",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              tertiary: "#505f76",
+              "on-error": "#ffffff",
+              error: "#ba1a1a",
+              "primary-fixed": "#ffe07d",
+              "primary-container": "#ffd203",
+              "surface-tint": "#725c00",
+              primary: "#725c00",
+              "inverse-surface": "#2e3132",
+              "on-tertiary-container": "#4e5e74",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              unit: "4px",
+              "margin-mobile": "16px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "container-max": "1280px",
+            },
+            fontFamily: {
+              "label-sm": ["JetBrains Mono"],
+              "body-lg": ["Inter"],
+              "headline-md": ["Hanken Grotesk"],
+              "display-lg-mobile": ["Hanken Grotesk"],
+              "code-sm": ["JetBrains Mono"],
+              "body-md": ["Inter"],
+              "display-lg": ["Hanken Grotesk"],
+            },
+            fontSize: {
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "800",
+                },
+              ],
+              "code-sm": ["13px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "800",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        vertical-align: middle;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e1e3e4;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d1c6ab;
+      }
+
+      .kinetic-border {
+        position: relative;
+      }
+      .kinetic-border::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background-color: #ffd203;
+        transform: scaleY(0);
+        transition: transform 0.2s ease-in-out;
+        transform-origin: bottom;
+      }
+      .kinetic-border:focus-within::after {
+        transform: scaleY(1);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <!-- Main Content Canvas -->
+    <main
+      class="pt-12 pb-12 px-4 md:px-margin-desktop max-w-container-max mx-auto"
+    >
+      <header class="mb-10">
+        <span
+          class="font-label-sm text-primary uppercase tracking-widest block mb-2"
+          >Fichas tecnicas</span
+        >
+        <p class="font-body-md text-secondary max-w-2xl">
+          Las casillas marcadas con * son de carga obligatoria
+        </p>
+      </header>
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Technical Data Column -->
+        <div class="lg:col-span-12 space-y-4">
+          <!-- carrusel -->
+          <div
+            class="carrusel w-full overflow-x-auto border-2 border-yellow-400 rounded-lg bg-yellow-50 shadow-sm p-2"
+          >
+            <!-- Item 1 -->
+
+            <div class="flex flex-wrap space-x-3 space-y-0 p-2"></div>
+          </div>
+          <!-- fecha Card -->
+          <div class="space-y-1">
+            <label class="font-label-sm text-secondary block">Fecha*</label>
+            <input
+              class="fecha w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+              type="date"
+            />
+          </div>
+          <!-- data card -->
+
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary">
+                fact_check</span
+              >
+              <h3 class="font-headline-md text-[18px]">Datos del camion</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Numero de UB</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato1 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Patente(sin guiones)*</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato2 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Año(solo el Año, sin guiones)*</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato3 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Numero de chasis*</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato4 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block">Marca*</label>
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato5 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Modelo de camion*</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato6 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Numero de motor*</label
+                >
+                <div class="relative">
+                  <textarea
+                    disabled
+                    class="dato7 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- mecanica card -->
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary"
+                >settings</span
+              >
+              <h3 class="font-headline-md text-[18px]">Mecanica</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block">Frenos</label>
+                <textarea
+                  class="dato8 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Embrague</label
+                >
+                <textarea
+                  class="dato9 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Tren delantero</label
+                >
+                <textarea
+                  class="dato10 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Servicio</label
+                >
+                <textarea
+                  class="dato11 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Inyeccion</label
+                >
+                <textarea
+                  class="dato12 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Performance Card -->
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary">
+                local_shipping</span
+              >
+              <h3 class="font-headline-md text-[18px]">Chapa y pintura</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Observacion</label
+                >
+                <div class="relative">
+                  <textarea
+                    class="dato13 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Maintenance Card -->
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary"
+                >ac_unit</span
+              >
+              <h3 class="font-headline-md text-[18px]">Aire acondicionado</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Observacion</label
+                >
+                <textarea
+                  class="dato14 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Status Card -->
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary"
+                >trip_origin</span
+              >
+              <h3 class="font-headline-md text-[18px]">Gomeria</h3>
+            </div>
+            <div class="space-y-6">
+              <div class="grid grid-cols-1 gap-4">
+                <div class="space-y-1">
+                  <label class="font-label-sm text-secondary block"
+                    >Observacion</label
+                  >
+                  <textarea
+                    class="dato15 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- extra Card -->
+          <div
+            class="bg-surface-container-lowest border border-outline-variant p-6 kinetic-border"
+          >
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary"
+                >note_add
+              </span>
+              <h3 class="font-headline-md text-[18px]">Mecanica general</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+              <div class="space-y-1">
+                <label class="font-label-sm text-secondary block"
+                  >Observacion extra</label
+                >
+                <textarea
+                  class="dato16 w-full border-0 border-b border-outline focus:border-primary focus:ring-0 bg-transparent py-2 transition-all font-body-md"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end gap-4 pt-6">
+            <a
+              class="px-6 py-3 border border-outline text-on-surface font-label-sm hover:bg-surface-variant transition-colors"
+              href="http://localhost:3000/fichasTecnicas.html"
+            >
+              CANCELAR/ATRAS
+            </a>
+
+            <button
+              class="hidden enviar px-8 py-3 bg-primary-container text-on-primary-container font-label-sm font-bold shadow-sm hover:brightness-95 transition-all"
+            >
+              GUARDAR FICHA
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Micro-interactions for form focus
+      const inputs = document.querySelectorAll("input, textarea");
+      inputs.forEach((input) => {
+        input.addEventListener("focus", () => {
+          input.parentElement.classList.add("active-focus");
+        });
+        input.addEventListener("blur", () => {
+          input.parentElement.classList.remove("active-focus");
+        });
+      });
+
+      // Simple animation for progress bars on load
+      window.addEventListener("DOMContentLoaded", () => {
+        const progressBars = document.querySelectorAll(
+          ".bg-primary, .bg-error"
+        );
+        progressBars.forEach((bar) => {
+          const width = bar.style.width;
+          bar.style.width = "0";
+          setTimeout(() => {
+            bar.style.transition = "width 1s cubic-bezier(0.4, 0, 0.2, 1)";
+            bar.style.width = width;
+          }, 100);
+        });
+      });
+    </script>
+    <script src="camiones.js"></script>
+  </body>
+</html>
